@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>ZOKO AI — Installer</title>
+  <style>
+    :root {
+      --blanco: #ffffff;
+      --negro: #000000;
+      --gris-oscuro: #1a1a1a;
+      --negro-suave: #0f0f0f;
+
+      --texto: var(--blanco);
+      --fondo: var(--negro);
+      --panel: rgba(255,255,255,0.06);
+      --borde: rgba(255,255,255,0.12);
+      --sombra: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 70% 10%, var(--gris-oscuro), var(--negro-suave) 40%, var(--fondo) 80%);
+      color: var(--texto);
+      letter-spacing: 0.2px;
+    }
+
+    header {
+      position: fixed; inset: 0 auto auto 0; right: 0; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; z-index: 50;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0));
+      backdrop-filter: saturate(130%) blur(6px);
+      -webkit-backdrop-filter: saturate(130%) blur(6px);
+      border-bottom: 1px solid transparent;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; }
+    .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blanco); box-shadow: 0 0 16px rgba(255,255,255,0.7); }
+    .brand span { font-size: 18px; letter-spacing: 2px; }
+
+    .hero {
+      min-height: 100svh; display: grid; place-items: center; position: relative; isolation: isolate;
+    }
+    .bg {
+      position: absolute; inset: 0; z-index: -2;
+      background: url("https://magicartworld.com/wp-content/uploads/2013/05/golem_by_rahmatozz-d627zay.jpg") center/cover no-repeat fixed;
+      filter: grayscale(100%) brightness(0.4) contrast(1.05);
+      transform: scale(1.02);
+    }
+    .bg::after{
+      content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, rgba(0,0,0,0.45), rgba(0,0,0,0.75));
+    }
+
+    .card {
+      width: min(1100px, 92vw);
+      border: 1px solid var(--borde);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      box-shadow: var(--sombra);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .card-inner {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; align-items: stretch;
+    }
+    @media (max-width: 900px){ .card-inner { grid-template-columns: 1fr; } }
+
+    .card-visual {
+      position: relative; min-height: 340px; background: var(--negro-suave);
+      background-image: radial-gradient(600px 300px at 20% 10%, rgba(255,255,255,0.06), transparent 60%);
+      border-right: 1px solid var(--borde);
+    }
+    @media (max-width: 900px){ .card-visual{ border-right: none; border-bottom: 1px solid var(--borde);} }
+
+    .card-visual .image {
+      position: absolute; inset: 0; background: url("https://magicartworld.com/wp-content/uploads/2013/05/golem_by_rahmatozz-d627zay.jpg") center/cover no-repeat;
+      filter: grayscale(100%) brightness(0.7) contrast(1.1);
+      mix-blend-mode: lighten;
+      opacity: 0.5;
+    }
+
+    .glow {
+      position: absolute; inset: auto auto -60px -60px; width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.22), rgba(255,255,255,0));
+      filter: blur(40px);
+    }
+
+    .card-content {
+      padding: 40px 36px 30px 36px;
+      display: grid; align-content: center; gap: 18px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0));
+    }
+
+    .title {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 900; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      line-height: 1.02;
+      text-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+    .subtitle {
+      font-size: clamp(14px, 2.4vw, 18px);
+      color: #e7e7e7; max-width: 55ch; line-height: 1.6;
+    }
+
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+    .btn {
+      appearance: none; -webkit-appearance: none; border: 0; cursor: pointer;
+      background: var(--blanco); color: var(--negro);
+      font-weight: 800; letter-spacing: 0.6px; padding: 14px 22px;
+      border-radius: 16px; box-shadow: 0 6px 24px rgba(255,255,255,0.14);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,255,255,0.18); filter: brightness(0.98); }
+    .btn:active { transform: translateY(0); }
+
+    .meta {
+      margin-top: 6px; font-size: 13px; color: #cfcfcf;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .dot-sep { width: 4px; height: 4px; border-radius: 50%; background: #cfcfcf; opacity: 0.7; }
+
+    footer { padding: 30px 22px 50px; text-align: center; color: #bdbdbd; font-size: 12px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+      background: rgba(255,255,255,0.06); backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+      color: var(--blanco); border: 1px solid var(--borde);
+      padding: 12px 16px; border-radius: 14px; opacity: 0; pointer-events: none;
+      box-shadow: var(--sombra);
+      transition: opacity .25s ease, transform .25s ease;
+      z-index: 60;
+      max-width: 90vw; text-align: center; font-weight: 600;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    a:focus-visible, button:focus-visible { outline: 2px dashed #fff; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" aria-label="ZOKO AI">
+      <div class="dot" aria-hidden="true"></div>
+      <span>ZOKO&nbsp;AI</span>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="bg" aria-hidden="true"></div>
+
+    <section class="card" aria-labelledby="hero-title" aria-describedby="hero-desc">
+      <div class="card-inner">
+        <div class="card-visual">
+          <div class="image" aria-hidden="true"></div>
+          <div class="glow" aria-hidden="true"></div>
+        </div>
+        <div class="card-content">
+          <h1 id="hero-title" class="title">ZOKO AI</h1>
+          <p id="hero-desc" class="subtitle">
+            Una inteligencia Artificial dedicada a jugar con usuarios de internet como WhatsApp o juegos como Roblox.
+          </p>
+
+          <div class="actions">
+            <a id="downloadBtn" class="btn" href="ZOKO%20INSTALLER.rar" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Descargar
+            </a>
+            <a class="btn" href="https://technicalbrowser.github.io/KeyZOKOAI/" target="_blank" rel="noopener noreferrer">
+              Obtener acceso
+            </a>
+          </div>
+
+          <div class="meta" id="thanks">
+            <span>Gracias por instalar, somos&nbsp;<strong>+40,100</strong>&nbsp;usuarios gracias a ti</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span>Versión 1.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> ZOKO AI — Todos los derechos reservados
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="text-align:center;padding:12px;background:#111;color:#eee;border-top:1px solid #333;">
+      JavaScript está desactivado. Usa este enlace directo:&nbsp;
+      <a href="ZOKO%20INSTALLER.rar" download style="color:#fff;font-weight:700;">Descargar ZOKO INSTALLER.rar</a>
+    </div>
+  </noscript>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function showToast(msg){
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 3500);
+    }
+
+    const btn = document.getElementById('downloadBtn');
+    btn.addEventListener('click', () => {
+      showToast('Tu descarga ha comenzado: ZOKO INSTALLER.rar');
+      const thanks = document.getElementById('thanks');
+      thanks.setAttribute('aria-live', 'polite');
+    });
+  </script>
+</body>
+</html>
